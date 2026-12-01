@@ -6,7 +6,6 @@
     <color name="sim_selector_background_end">#CC2A2D35</color>
     <color name="conversation_compose_divider_start">#44FFFFFF</color>
     <color name="compose_contact_divider">#44FFFFFF</color>
-    <color name="chips_background_color">#33FFFFFF</color>
     <color name="audio_picker_level_primary_color">#29FFFFFF</color>
     <color name="audio_record_control_button_stroke">#30FFFFFF</color>
     <color name="ripple_material_light">#40FFFFFF</color>

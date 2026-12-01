@@ -27,12 +27,18 @@
         android:layout_width="match_parent"
         android:minHeight="?attr/actionBarSize"
         android:background="@color/action_bar_background_color"
-        app:theme="@style/ThemeOverlay.AppCompat.ActionBar">
+        app:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar">
 
         <com.android.messaging.ui.MaxHeightScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="6dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="8dp"
+            android:background="@drawable/expressive_glass_pill_strong"
             android:maxHeight="@dimen/compose_message_chips_view_max_height">
 
             <com.android.messaging.ui.contact.ContactRecipientAutoCompleteView

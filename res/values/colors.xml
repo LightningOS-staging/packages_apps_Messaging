@@ -73,20 +73,20 @@
     <color name="color_filter_base_color">#ff0000</color>
 
     <color name="contact_avatar_pressed_color">#40000000</color>
-    <color name="contact_list_text_primary">#4d4d4d</color>
-    <color name="contact_list_text_secondary">#999999</color>
+    <color name="contact_list_text_primary">@color/expressive_on_surface</color>
+    <color name="contact_list_text_secondary">@color/expressive_on_surface_variant</color>
 
-    <color name="compose_contact_text">@android:color/white</color>
-    <color name="compose_contact_faint_text">#a0ffffff</color>
+    <color name="compose_contact_text">@color/expressive_on_surface</color>
+    <color name="compose_contact_faint_text">@color/expressive_on_surface_variant</color>
     <color name="compose_contact_divider">#44000000</color>
     <color name="contact_picker_tab_pressed">#ddffffff</color>
-    <color name="contact_picker_tab_underline">@android:color/white</color>
+    <color name="contact_picker_tab_underline">@color/expressive_primary</color>
     <color name="contact_list_alphabet_header">@color/lineage_accent</color>
     <color name="contact_picker_background">@color/expressive_background</color>
     <color name="chips_dropdown_background_activated">#4285f4</color>
     <color name="chips_dropdown_background_pressed">#ededed</color>
-    <color name="chips_background_color">#33000000</color>
-    <color name="chips_text_color">@android:color/white</color>
+    <color name="chips_background_color">@color/expressive_secondary_container</color>
+    <color name="chips_text_color">@color/expressive_on_secondary_container</color>
 
     <color name="translucent_white">#80ffffff</color>
 
