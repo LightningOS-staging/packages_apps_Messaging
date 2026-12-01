@@ -48,7 +48,7 @@ public class ConversationListActivity extends AbstractConversationListActivity {
     @Override
     protected void updateActionBar(final ActionBar actionBar) {
         actionBar.setTitle(getString(R.string.app_name));
-        actionBar.setDisplayShowTitleEnabled(true);
+        actionBar.setDisplayShowTitleEnabled(false);
         actionBar.setDisplayHomeAsUpEnabled(false);
         actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_STANDARD);
         actionBar.setBackgroundDrawable(new ColorDrawable(

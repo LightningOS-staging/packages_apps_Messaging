@@ -24,8 +24,8 @@
     <color name="action_bar_background_color">@color/expressive_background</color>
     <color name="action_bar_background_color_dark">@color/expressive_background</color>
     <color name="contextual_action_bar_background_color">@color/expressive_secondary_container</color>
-    <color name="archived_conversation_action_bar_background_color">@android:color/system_accent1_700</color>
-    <color name="archived_conversation_action_bar_background_color_dark">@android:color/system_accent1_600</color>
+    <color name="archived_conversation_action_bar_background_color">@color/expressive_background</color>
+    <color name="archived_conversation_action_bar_background_color_dark">@color/expressive_background</color>
 
     <!-- Conversation list -->
     <color name="conversation_list_item_read">@color/expressive_on_surface_variant</color>

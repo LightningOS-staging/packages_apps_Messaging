@@ -33,6 +33,7 @@ import android.view.ViewGroup.MarginLayoutParams;
 import android.view.ViewPropertyAnimator;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.AbsListView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.view.ViewGroupCompat;
@@ -171,6 +172,12 @@ public class ConversationListFragment extends Fragment implements ConversationLi
         final ViewGroup rootView = (ViewGroup) inflater.inflate(R.layout.conversation_list_fragment,
                 container, false);
         mRecyclerView = rootView.findViewById(android.R.id.list);
+        final TextView titleView = rootView.findViewById(R.id.conversation_list_title);
+        if (mForwardMessageMode) {
+            titleView.setVisibility(View.GONE);
+        } else {
+            titleView.setText(mArchiveMode ? R.string.archived_activity_title : R.string.app_name);
+        }
         mEmptyListMessageView = rootView.findViewById(R.id.no_conversations_view);
         mEmptyListMessageView.setImageHint(R.drawable.ic_oobe_conv_list);
         // The default behavior for default layout param generation by LinearLayoutManager is to
