@@ -61,7 +61,7 @@
     <color name="conversation_background">@color/window_background</color>
     <color name="conversation_edge_effect">#9d9d9d</color>
     <color name="compose_message_send_color">@color/lineage_accent</color>
-    <color name="compose_message_send_color_pressed">#999999</color>
+    <color name="compose_message_send_color_pressed">@color/expressive_on_primary_container</color>
     <color name="message_bubble_color_outgoing">@color/expressive_primary</color>
     <color name="message_bubble_color_incoming">@color/expressive_secondary_container</color>
     <color name="message_error_bubble_color_incoming">@color/expressive_tertiary_container</color>
@@ -137,7 +137,7 @@
     <color name="list_empty_text">#6d6d6d</color>
     <color name="unblock_item_text_color">@color/lineage_accent</color>
     <color name="open_conversation_animation_background_shadow">#40000000</color>
-    <color name="compose_notification_bar_background">@color/primary_color</color>
+    <color name="compose_notification_bar_background">@color/expressive_background</color>
 
     <color name="sim_selector_text_primary">#4d4d4d</color>
     <color name="sim_selector_text_secondary">#999999</color>

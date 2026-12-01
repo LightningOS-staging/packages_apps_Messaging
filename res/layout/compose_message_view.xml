@@ -165,6 +165,7 @@
                         android:layout_width="@dimen/conversation_message_contact_icon_size"
                         android:layout_height="@dimen/conversation_message_contact_icon_size"
                         android:src="@drawable/ic_send_light"
+                        android:tint="@color/expressive_on_primary"
                         android:background="@drawable/send_arrow_background"
                         android:contentDescription="@string/sendButtonContentDescription"
                         android:visibility="gone" />
