@@ -51,6 +51,8 @@ public class ConversationListAdapter
             final Cursor cursor) {
         final ConversationListItemView conversationListItemView = holder.mView;
         conversationListItemView.bind(cursor, mClivHostInterface);
+        conversationListItemView.setGlassPlacement(cursor.getPosition() == 0,
+                cursor.getPosition() == cursor.getCount() - 1);
     }
 
     @Override

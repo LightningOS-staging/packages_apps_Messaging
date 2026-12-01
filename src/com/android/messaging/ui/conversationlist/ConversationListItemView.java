@@ -518,6 +518,27 @@ public class ConversationListItemView extends FrameLayout implements OnClickList
         return mHostInterface.isSwipeAnimatable();
     }
 
+    public void setGlassPlacement(final boolean first, final boolean last) {
+        final int background;
+        if (first && last) {
+            background = R.drawable.expressive_glass_row_single;
+        } else if (first) {
+            background = R.drawable.expressive_glass_row_top;
+        } else if (last) {
+            background = R.drawable.expressive_glass_row_bottom;
+        } else {
+            background = R.drawable.expressive_glass_row_middle;
+        }
+        mSwipeableContent.setBackgroundResource(background);
+        final ViewGroup.MarginLayoutParams params =
+                (ViewGroup.MarginLayoutParams) mSwipeableContent.getLayoutParams();
+        final int top = first ? 0 : getResources().getDimensionPixelSize(R.dimen.expressive_row_gap);
+        if (params.topMargin != top) {
+            params.topMargin = top;
+            mSwipeableContent.setLayoutParams(params);
+        }
+    }
+
     public float getSwipeTranslationX() {
         return mSwipeableContainer.getTranslationX();
     }
