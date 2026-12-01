@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.database.Cursor;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
@@ -167,6 +168,26 @@ public class PeopleAndOptionsFragment extends Fragment
      * that this is not a CursorAdapter because it treats individual columns of the cursor as
      * separate options to display for the conversation, e.g. notification settings).
      */
+    private void styleRow(final View view, final int position, final int count) {
+        final int background;
+        if (count == 1) {
+            background = R.drawable.expressive_glass_row_single;
+        } else if (position == 0) {
+            background = R.drawable.expressive_glass_row_top;
+        } else if (position == count - 1) {
+            background = R.drawable.expressive_glass_row_bottom;
+        } else {
+            background = R.drawable.expressive_glass_row_middle;
+        }
+        final Resources res = getResources();
+        final int side = res.getDimensionPixelSize(R.dimen.expressive_screen_margin);
+        final int gap = position == 0 ? 0 : res.getDimensionPixelSize(R.dimen.expressive_row_gap);
+        view.setBackground(new InsetDrawable(
+                res.getDrawable(background, getActivity().getTheme()), side, gap, side, 0));
+        view.setPaddingRelative(side * 2, view.getPaddingTop() + gap, side * 2,
+                view.getPaddingBottom());
+    }
+
     private class OptionsListAdapter extends BaseAdapter {
         private Cursor mOptionsCursor;
         private ParticipantData mOtherParticipantData;
@@ -220,6 +241,7 @@ public class PeopleAndOptionsFragment extends Fragment
             mOptionsCursor.moveToFirst();
             itemView.bind(mOptionsCursor, position, mOtherParticipantData,
                     PeopleAndOptionsFragment.this);
+            styleRow(itemView, position, getCount());
             return itemView;
         }
     }
@@ -276,6 +298,7 @@ public class PeopleAndOptionsFragment extends Fragment
                     return false;
                 }
             });
+            styleRow(itemView, position, getCount());
             return itemView;
         }
     }
