@@ -37,8 +37,8 @@
     <color name="conversation_compose_divider_start">#44000000</color>
 
     <color name="message_text">#000000</color>
-    <color name="timestamp_text_outgoing">#99323232</color>
-    <color name="timestamp_text_incoming">#99ffffff</color>
+    <color name="timestamp_text_outgoing">@color/expressive_on_primary</color>
+    <color name="timestamp_text_incoming">@color/expressive_on_surface_variant</color>
     <color name="timestamp_text_failed">#99ff0000</color>
     <color name="compose_send_text_color">#000000</color>
 
@@ -55,16 +55,17 @@
     <color name="background_item_pressed">#6733b5e5</color>
 
     <color name="subject_editor_bubble">#ffffffff</color>
-    <color name="message_text_color_incoming">#ffffffff</color>
+    <color name="message_text_color_incoming">@color/expressive_on_surface</color>
     <color name="message_text_color_incoming_download_failed">@color/expressive_on_surface_variant</color>
-    <color name="message_text_color_outgoing">#ff323232</color>
+    <color name="message_text_color_outgoing">@color/expressive_on_primary</color>
     <color name="conversation_background">@color/window_background</color>
     <color name="conversation_edge_effect">#9d9d9d</color>
     <color name="compose_message_send_color">@color/lineage_accent</color>
     <color name="compose_message_send_color_pressed">#999999</color>
-    <color name="message_bubble_color_outgoing">#ffffffff</color>
+    <color name="message_bubble_color_outgoing">@color/expressive_primary</color>
+    <color name="message_bubble_color_incoming">@color/expressive_secondary_container</color>
     <color name="message_error_bubble_color_incoming">@color/expressive_tertiary_container</color>
-    <color name="message_audio_button_color_incoming">#ffffffff</color>
+    <color name="message_audio_button_color_incoming">@color/expressive_primary</color>
     <color name="message_bubble_color_selected">@android:color/system_accent3_300</color>
     <color name="message_image_selected_tint">#7f040000</color>
 

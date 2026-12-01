@@ -960,9 +960,8 @@ public class ConversationMessageView extends FrameLayout implements View.OnClick
         if (infoColorResId >= 0) {
             mMmsInfoTextView.setTextColor(getResources().getColor(infoColorResId, theme));
         }
-        if (timestampColorResId == R.color.timestamp_text_incoming &&
-                mData.hasAttachments() && !shouldShowMessageTextBubble()) {
-            timestampColorResId = R.color.timestamp_text_outgoing;
+        if (mData.hasAttachments() && !shouldShowMessageTextBubble()) {
+            timestampColorResId = R.color.timestamp_text_incoming;
         }
         mStatusTextView.setTextColor(getResources().getColor(timestampColorResId, theme));
 
