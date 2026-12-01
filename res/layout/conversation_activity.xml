@@ -19,7 +19,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/conversation_and_compose_container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/expressive_background">
+
+    <com.android.messaging.ui.expressive.GlassBackdropView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
     <FrameLayout
         android:id="@+id/conversation_fragment_container"
