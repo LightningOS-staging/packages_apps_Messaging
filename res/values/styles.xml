@@ -605,7 +605,7 @@
 
     <style name="ShapeAppearanceOverlay" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">16dp</item>
+        <item name="cornerSize">22dp</item>
     </style>
 
     <style name="ExpressivePopupMenu" parent="@style/Widget.MaterialComponents.PopupMenu.Overflow">
