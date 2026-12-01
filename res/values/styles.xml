@@ -597,10 +597,59 @@
 
     <style name="AppPreferenceThemeOverlay" parent="@style/PreferenceThemeOverlay">
         <item name="switchPreferenceCompatStyle">@style/AppSwitchPreference</item>
+        <item name="preferenceStyle">@style/AppPreference</item>
+        <item name="preferenceScreenStyle">@style/AppPreferenceScreen</item>
+        <item name="preferenceCategoryStyle">@style/AppPreferenceCategory</item>
+        <item name="switchPreferenceStyle">@style/AppSwitchPreferenceFramework</item>
+        <item name="checkBoxPreferenceStyle">@style/AppCheckBoxPreference</item>
+        <item name="dialogPreferenceStyle">@style/AppDialogPreference</item>
+        <item name="editTextPreferenceStyle">@style/AppEditTextPreference</item>
+        <item name="preferenceFragmentCompatStyle">@style/AppPreferenceFragment</item>
     </style>
 
     <style name="AppSwitchPreference" parent="@style/Preference.SwitchPreferenceCompat.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
         <item name="widgetLayout">@layout/preference_material_switch</item>
+    </style>
+
+    <style name="AppPreference" parent="@style/Preference.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
+    </style>
+
+    <style name="AppPreferenceScreen" parent="@style/Preference.PreferenceScreen.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
+    </style>
+
+    <style name="AppPreferenceCategory" parent="@style/Preference.Category.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference_category</item>
+    </style>
+
+    <style name="AppSwitchPreferenceFramework" parent="@style/Preference.SwitchPreference.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
+    </style>
+
+    <style name="AppCheckBoxPreference" parent="@style/Preference.CheckBoxPreference.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
+    </style>
+
+    <style name="AppDialogPreference" parent="@style/Preference.DialogPreference.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
+    </style>
+
+    <style name="AppEditTextPreference" parent="@style/Preference.DialogPreference.EditTextPreference.Material">
+        <item name="iconSpaceReserved">false</item>
+        <item name="android:layout">@layout/expressive_preference</item>
+    </style>
+
+    <style name="AppPreferenceFragment" parent="@style/PreferenceFragment.Material">
+        <item name="android:divider">@null</item>
     </style>
 
     <style name="ShapeAppearanceOverlay" parent="">

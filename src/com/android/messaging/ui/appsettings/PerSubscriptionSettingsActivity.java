@@ -23,6 +23,8 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -39,6 +41,7 @@ import com.android.messaging.datamodel.data.ParticipantData;
 import com.android.messaging.sms.MmsConfig;
 import com.android.messaging.ui.BugleActionBarActivity;
 import com.android.messaging.ui.UIIntents;
+import com.android.messaging.ui.expressive.GlassBackdropView;
 import com.android.messaging.util.BuglePrefs;
 import com.android.messaging.util.PhoneUtils;
 
@@ -48,6 +51,9 @@ public class PerSubscriptionSettingsActivity extends BugleActionBarActivity {
         super.onCreate(savedInstanceState);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        ((ViewGroup) findViewById(android.R.id.content)).addView(new GlassBackdropView(this), 0,
+                new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT));
         final String title = getIntent().getStringExtra(
                 UIIntents.UI_INTENT_EXTRA_PER_SUBSCRIPTION_SETTING_TITLE);
         if (!TextUtils.isEmpty(title)) {
@@ -81,6 +87,12 @@ public class PerSubscriptionSettingsActivity extends BugleActionBarActivity {
 
         public PerSubscriptionSettingsFragment() {
             // Required empty constructor
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            ExpressivePreferenceGroups.apply(getListView());
         }
 
         @Override
