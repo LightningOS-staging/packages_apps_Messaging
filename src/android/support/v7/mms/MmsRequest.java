@@ -372,7 +372,7 @@ abstract class MmsRequest implements Parcelable {
     protected MmsRequest(final Parcel in) {
         final ClassLoader classLoader = MmsRequest.class.getClassLoader();
         mLocationUrl = in.readString();
-        mPduUri = in.readParcelable(classLoader);
-        mPendingIntent = in.readParcelable(classLoader);
+        mPduUri = ParcelCompat.readParcelable(in, classLoader, Uri.class);
+        mPendingIntent = ParcelCompat.readParcelable(in, classLoader, PendingIntent.class);
     }
 }
