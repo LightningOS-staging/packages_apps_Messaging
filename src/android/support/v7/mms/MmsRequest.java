@@ -30,6 +30,7 @@ import android.support.v7.mms.pdu.GenericPdu;
 import android.support.v7.mms.pdu.PduHeaders;
 import android.support.v7.mms.pdu.PduParser;
 import android.support.v7.mms.pdu.SendConf;
+import androidx.core.os.ParcelCompat;
 import android.telephony.SmsManager;
 import android.text.TextUtils;
 import android.util.Log;
@@ -372,7 +373,7 @@ abstract class MmsRequest implements Parcelable {
     protected MmsRequest(final Parcel in) {
         final ClassLoader classLoader = MmsRequest.class.getClassLoader();
         mLocationUrl = in.readString();
-        mPduUri = in.readParcelable(classLoader);
-        mPendingIntent = in.readParcelable(classLoader);
+        mPduUri = ParcelCompat.readParcelable(in, classLoader, Uri.class);
+        mPendingIntent = ParcelCompat.readParcelable(in, classLoader, PendingIntent.class);
     }
 }

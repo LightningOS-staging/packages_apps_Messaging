@@ -20,6 +20,7 @@ package android.support.v7.mms;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import androidx.core.content.IntentCompat;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Process;
