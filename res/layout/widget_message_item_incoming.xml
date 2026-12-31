@@ -15,6 +15,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -64,7 +68,7 @@
         android:layout_gravity="top"
         android:orientation="vertical"
         style="@style/WidgetConversationItemBodyIncoming"
-        android:background="@drawable/widget_msg_bubble_incoming"
+        android:background="@drawable/expressive_widget_bubble_in"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" >
 
@@ -79,7 +83,7 @@
             android:paddingEnd="6dp"
             android:layout_marginBottom="3dip"
             android:layout_alignParentBottom="true"
-            android:textColor="@color/widget_incoming_text_color"
+            android:textColor="@color/expressive_on_surface"
             android:ellipsize="end" />
 
         <TextView android:id="@+id/date"
@@ -92,7 +96,7 @@
             android:layout_width="wrap_content"
             android:textAppearance="?android:attr/textAppearanceSmallInverse"
             android:singleLine="true"
-            android:textColor="@color/timestamp_text_incoming" />
+            android:textColor="@color/expressive_on_surface_variant" />
 
         <FrameLayout
             android:id="@+id/attachmentFrame"

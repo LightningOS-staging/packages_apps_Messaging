@@ -14,10 +14,20 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-
-<ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/ripple_material_light" >
-    <item android:id="@android:id/mask">
-        <color android:color="@android:color/white" />
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="8dp"
+    android:insetRight="8dp"
+    android:insetBottom="3dp">
+  <ripple android:color="?android:attr/colorControlHighlight">
+    <item>
+      <shape>
+        <solid android:color="@color/expressive_solid_card" />
+        <corners android:radius="20dp" />
+      </shape>
     </item>
-</ripple>
+  </ripple>
+</inset>

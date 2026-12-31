@@ -13,9 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.photoviewer;
 
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.FrameLayout;
+import com.android.messaging.R;
 import com.android.ex.photo.PhotoViewActivity;
 import com.android.ex.photo.PhotoViewController;
 
@@ -24,8 +33,24 @@ import com.android.ex.photo.PhotoViewController;
  * {@link BuglePhotoViewController}.
  */
 public class BuglePhotoViewActivity extends PhotoViewActivity {
+    private BuglePhotoViewController mBugleController;
+
+    @Override
+    protected void onCreate(final Bundle state) {
+        super.onCreate(state);
+        final View bar = getLayoutInflater().inflate(R.layout.expressive_photo_bar, null);
+        final FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        params.bottomMargin = Math.round(48 * getResources().getDisplayMetrics().density);
+        addContentView(bar, params);
+        bar.setVisibility(View.GONE);
+        mBugleController.setBar(bar);
+    }
+
     @Override
     public PhotoViewController createController() {
-        return new BuglePhotoViewController(this);
+        mBugleController = new BuglePhotoViewController(this);
+        return mBugleController;
     }
 }

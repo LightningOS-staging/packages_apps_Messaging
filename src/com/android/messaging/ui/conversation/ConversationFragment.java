@@ -14,9 +14,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.conversation;
 
+import com.android.messaging.ui.ContactIconView;
+import androidx.appcompat.widget.PopupMenu;
+import android.graphics.drawable.Drawable;
+import android.widget.GridLayout;
+import android.view.Gravity;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
@@ -166,6 +175,7 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
 
     // ConversationMessageView that is currently selected
     private ConversationMessageView mSelectedMessage;
+    private AlertDialog mMessageSheet;
 
     // Attachment data for the attachment within the selected message that was long pressed
     private MessagePartData mSelectedAttachment;
@@ -672,12 +682,71 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
         if (mSelectedMessage == null) {
             mAdapter.setSelectedMessage(null);
             mHost.dismissActionMode();
+            dismissMessageSheet();
             mSelectedAttachment = null;
             return;
         }
         mSelectedAttachment = attachment;
         mAdapter.setSelectedMessage(messageView.getData().getMessageId());
-        mHost.startActionMode(mMessageActionModeCallback);
+        showMessageSheet();
+    }
+
+    private void showMessageSheet() {
+        dismissMessageSheet();
+        final Menu menu = new PopupMenu(getActivity(), getView()).getMenu();
+        if (!mMessageActionModeCallback.onCreateActionMode(null, menu)) {
+            return;
+        }
+        final LayoutInflater inflater = LayoutInflater.from(getActivity());
+        final GridLayout grid =
+                (GridLayout) inflater.inflate(R.layout.expressive_message_sheet, null);
+        final AlertDialog dialog = new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme)
+                .setView(grid)
+                .create();
+        for (int i = 0; i < menu.size(); i++) {
+            final MenuItem item = menu.getItem(i);
+            if (!item.isVisible()) {
+                continue;
+            }
+            final TextView tile =
+                    (TextView) inflater.inflate(R.layout.expressive_message_tile, grid, false);
+            tile.setText(item.getTitle());
+            final Drawable icon = item.getIcon() == null ? null : item.getIcon().mutate();
+            if (icon != null) {
+                icon.setTint(tile.getCurrentTextColor());
+            }
+            tile.setCompoundDrawablesRelativeWithIntrinsicBounds(null, icon, null, null);
+            tile.setOnClickListener(v -> {
+                mMessageActionModeCallback.onActionItemClicked(null, item);
+                dialog.dismiss();
+            });
+            grid.addView(tile);
+        }
+        dialog.setOnDismissListener(d -> {
+            if (mMessageSheet == d) {
+                mMessageSheet = null;
+                selectMessage(null);
+            }
+        });
+        mMessageSheet = dialog;
+        dialog.show();
+        dialog.getWindow().setGravity(Gravity.BOTTOM);
+        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private void dismissMessageSheet() {
+        final AlertDialog dialog = mMessageSheet;
+        mMessageSheet = null;
+        if (dialog != null) {
+            dialog.dismiss();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        dismissMessageSheet();
+        super.onDestroyView();
     }
 
     @Override
@@ -762,7 +831,10 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
         int itemId = item.getItemId();
-        if (itemId == R.id.action_people_and_options) {
+        if (itemId == R.id.action_schedule_send) {
+            mComposeMessageView.scheduleMessage();
+            return true;
+        } else if (itemId == R.id.action_people_and_options) {
             Assert.isTrue(mBinding.getData().getParticipantsLoaded());
             UIIntents.get().launchPeopleAndOptionsActivity(getActivity(), mConversationId);
             return true;
@@ -1154,6 +1226,7 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
 
             // refresh the options menu which will enable the "people & options" item.
             invalidateOptionsMenu();
+            mHost.invalidateActionBar();
 
             mHost.invalidateActionBar();
 
@@ -1486,7 +1559,6 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
                 final LayoutInflater inflator = (LayoutInflater)
                         getActivity().getSystemService(Context.LAYOUT_INFLATER_SERVICE);
                 customView = inflator.inflate(R.layout.action_bar_conversation_name, null);
-                customView.setOnClickListener(v -> onBackPressed());
                 actionBar.setCustomView(customView);
             }
 
@@ -1515,6 +1587,8 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
                 getActivity().setTitle(appName);
             }
 
+            bindHeader(customView);
+
             // When conversation is showing and media picker is not showing, then hide the action
             // bar only when we are in landscape mode, with IME open.
             if (mHost.isImeOpen() && UiUtils.isLandscapeMode()) {
@@ -1523,6 +1597,31 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
                 actionBar.show();
             }
         }
+    }
+
+    private void bindHeader(final View header) {
+        if (!mBinding.isBound()) {
+            return;
+        }
+        final ContactIconView avatar = header.findViewById(R.id.conversation_avatar);
+        final String icon = mBinding.getData().getIcon();
+        avatar.setImageResourceUri(icon == null ? null : Uri.parse(icon));
+        avatar.setImageClickHandlerDisabled(true);
+        header.setOnClickListener(v -> openPeopleAndOptions());
+        final TextView subtitle = header.findViewById(R.id.conversation_subtitle);
+        CharSequence text = null;
+        if (mBinding.getData().getParticipantsLoaded()) {
+            final int others = mBinding.getData().getNumberOfParticipantsExcludingSelf();
+            text = others > 1
+                    ? getResources().getQuantityString(R.plurals.expressive_people, others, others)
+                    : mBinding.getData().getParticipantPhoneNumber();
+        }
+        subtitle.setText(text);
+        subtitle.setVisibility(TextUtils.isEmpty(text) ? View.GONE : View.VISIBLE);
+    }
+
+    private void openPeopleAndOptions() {
+        UIIntents.get().launchPeopleAndOptionsActivity(getActivity(), mConversationId);
     }
 
     @Override

@@ -15,6 +15,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -90,7 +94,7 @@
         android:id="@id/top_line"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/widget_hr"
+        android:background="@android:color/transparent"
         android:importantForAccessibility="no"
         android:contentDescription="@null"
         android:layout_marginTop="-2dp"
@@ -100,7 +104,7 @@
         android:id="@id/bottom_line"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/widget_hr"
+        android:background="@android:color/transparent"
         android:importantForAccessibility="no"
         android:contentDescription="@null"
         android:layout_marginTop="-2dp"

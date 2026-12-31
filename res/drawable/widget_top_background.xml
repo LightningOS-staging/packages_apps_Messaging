@@ -14,12 +14,11 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/action_bar_background_color" />
-    <corners android:radius="2dp"
-             android:bottomRightRadius="0dp"
-             android:topRightRadius="2dp"
-             android:bottomLeftRadius="0dp"
-             android:topLeftRadius="2dp"
-             />
+    <solid android:color="@color/expressive_background" />
+    <corners android:topLeftRadius="28dp" android:topRightRadius="28dp" />
 </shape>

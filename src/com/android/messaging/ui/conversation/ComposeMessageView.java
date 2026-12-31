@@ -14,8 +14,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.messaging.ui.conversation;
 
+import android.widget.ArrayAdapter;
+import android.widget.GridView;
+import com.android.messaging.scheduled.ScheduleDialogs;
+import com.android.messaging.scheduled.ScheduledMessages;
+import androidx.appcompat.app.AlertDialog;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Rect;
@@ -251,6 +260,8 @@ public class ComposeMessageView extends LinearLayout
 
         mSubjectView = findViewById(R.id.subject_view);
 
+        findViewById(R.id.emoji_button).setOnClickListener(view -> showEmojiPicker());
+
         mSendButton = findViewById(R.id.send_message_button);
         mSendButton.setOnClickListener(clickView ->
                 sendMessageInternal(true /* checkMessageSize */));
@@ -344,6 +355,46 @@ public class ComposeMessageView extends LinearLayout
             return true;
         }
         return false;
+    }
+
+    public void scheduleMessage() {
+        final String text = mComposeEditText.getText().toString();
+        if (TextUtils.isEmpty(text.trim()) || mComposeSubjectText.getText().length() > 0
+                || !mBinding.getData().getReadOnlyAttachments().isEmpty()) {
+            UiUtils.showToastAtBottom(R.string.expressive_scheduled_text_only);
+            return;
+        }
+        final DraftMessageData data = mBinding.getData();
+        final String conversationId = data.getConversationId();
+        final String selfId = data.getSelfId();
+        data.setMessageText(text);
+        final boolean mms = data.getIsMms();
+        ScheduleDialogs.pickTime(getContext(), time -> {
+            if (time <= System.currentTimeMillis()) {
+                UiUtils.showToastAtBottom(R.string.expressive_scheduled_past);
+                return;
+            }
+            ScheduledMessages.add(getContext(), conversationId, selfId, text, mms, time);
+            mComposeEditText.setText("");
+            UiUtils.showToastAtBottom(R.string.expressive_scheduled_saved);
+        });
+    }
+
+    private void showEmojiPicker() {
+        final GridView grid = new GridView(getContext());
+        grid.setNumColumns(6);
+        grid.setAdapter(new ArrayAdapter<>(getContext(), android.R.layout.simple_list_item_1,
+                getResources().getStringArray(R.array.expressive_emoji_list)));
+        grid.setOnItemClickListener((parent, view, position, id) -> {
+            final int start = Math.max(0, mComposeEditText.getSelectionStart());
+            final int end = Math.max(start, mComposeEditText.getSelectionEnd());
+            mComposeEditText.getText().replace(start, end,
+                    (String) parent.getItemAtPosition(position));
+        });
+        new AlertDialog.Builder(getContext())
+                .setView(grid)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void sendMessageInternal(final boolean checkMessageSize) {

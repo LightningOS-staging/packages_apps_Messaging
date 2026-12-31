@@ -14,9 +14,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.photoviewer;
 
+import android.view.View;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -28,7 +33,6 @@ import androidx.loader.content.Loader;
 import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.widget.ShareActionProvider;
 import android.widget.Toast;
 
 import com.android.ex.photo.PhotoViewController;
@@ -45,12 +49,47 @@ import com.android.messaging.util.LogUtil;
  * Customizations for the photoviewer to display conversation images in full screen.
  */
 public class BuglePhotoViewController extends PhotoViewController {
-    private ShareActionProvider mShareActionProvider;
-    private MenuItem mShareItem;
     private MenuItem mSaveItem;
 
     public BuglePhotoViewController(final ActivityInterface activity) {
         super(activity);
+    }
+
+    private View mBar;
+
+    void setBar(final View bar) {
+        mBar = bar;
+        bar.findViewById(R.id.photo_share).setOnClickListener(view -> share());
+        bar.findViewById(R.id.photo_save).setOnClickListener(view -> {
+            if (mSaveItem != null) {
+                onOptionsItemSelected(mSaveItem);
+            }
+        });
+    }
+
+    private void share() {
+        final Cursor cursor = getCursorAtProperPosition();
+        if (cursor == null || isTempFile()) {
+            return;
+        }
+        final Activity activity = (Activity) getActivity();
+        activity.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND)
+                .setType(getAdapter().getContentType(cursor))
+                .putExtra(Intent.EXTRA_STREAM, Uri.parse(getAdapter().getPhotoUri(cursor)))
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null));
+    }
+
+    @Override
+    protected void setFullScreen(final boolean fullScreen, final boolean setDelayedRunnable) {
+        super.setFullScreen(fullScreen, setDelayedRunnable);
+        updateBar();
+    }
+
+    private void updateBar() {
+        if (mBar != null) {
+            mBar.setVisibility(mFullScreen || getCursorAtProperPosition() == null || isTempFile()
+                    ? View.GONE : View.VISIBLE);
+        }
     }
 
     @Override
@@ -88,32 +127,8 @@ public class BuglePhotoViewController extends PhotoViewController {
         mActionBarSubtitle = Dates.getMessageTimeString(receivedTimestamp).toString();
 
         setActionBarTitles(getActivity().getActionBarInterface());
-        mSaveItem.setVisible(!isTempFile());
-
-        updateShareActionProvider();
-    }
-
-    private void updateShareActionProvider() {
-        final PhotoPagerAdapter adapter = getAdapter();
-        final Cursor cursor = getCursorAtProperPosition();
-        if (mShareActionProvider == null || mShareItem == null || adapter == null ||
-                cursor == null) {
-            // Not enough stuff loaded to update the share action
-            return;
-        }
-        final String photoUri = adapter.getPhotoUri(cursor);
-        if (isTempFile()) {
-            mShareItem.setVisible(false);
-            return;
-        }
-        final String contentType = adapter.getContentType(cursor);
-
-        final Intent shareIntent = new Intent();
-        shareIntent.setAction(Intent.ACTION_SEND);
-        shareIntent.setType(contentType);
-        shareIntent.putExtra(Intent.EXTRA_STREAM, Uri.parse(photoUri));
-        mShareActionProvider.setShareIntent(shareIntent);
-        mShareItem.setVisible(true);
+        mSaveItem.setVisible(false);
+        updateBar();
     }
 
     /**
@@ -130,12 +145,9 @@ public class BuglePhotoViewController extends PhotoViewController {
     public boolean onCreateOptionsMenu(final Menu menu) {
         ((Activity) getActivity()).getMenuInflater().inflate(R.menu.photo_view_menu, menu);
 
-        // Get the ShareActionProvider
-        mShareItem = menu.findItem(R.id.action_share);
-        mShareActionProvider = (ShareActionProvider) mShareItem.getActionProvider();
-        updateShareActionProvider();
-
+        menu.findItem(R.id.action_share).setVisible(false);
         mSaveItem = menu.findItem(R.id.action_save);
+        mSaveItem.setVisible(false);
         return true;
     }
 

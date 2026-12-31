@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+  <string name="expressive_attach_gallery">Gallery</string>
+  <string name="expressive_attach_camera">Camera</string>
+  <string name="expressive_attach_voice">Voice</string>
+  <string name="expressive_attach_contact">Contact</string>
+  <plurals name="expressive_people">
+    <item quantity="one">%d person</item>
+    <item quantity="other">%d people</item>
+  </plurals>
+</resources>

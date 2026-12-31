@@ -14,9 +14,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui;
 
+import android.view.Gravity;
+import android.view.ViewGroup;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentValues;
@@ -144,8 +150,12 @@ public class ClassZeroActivity extends Activity {
         mDialog = new AlertDialog.Builder(this).setMessage(message)
             .setPositiveButton(R.string.save, mSaveListener)
             .setNegativeButton(android.R.string.cancel, mCancelListener)
-            .setTitle(R.string.class_0_message_activity)
+            .setTitle(getString(R.string.expressive_message_from,
+                    String.valueOf(messageValues.getAsString(Sms.ADDRESS))))
             .setCancelable(false).show();
+        mDialog.getWindow().setGravity(Gravity.BOTTOM);
+        mDialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
         final long now = SystemClock.uptimeMillis();
         mTimerSet = now + DEFAULT_TIMER;
     }

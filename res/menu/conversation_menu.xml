@@ -14,6 +14,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:appcompat="http://schemas.android.com/apk/res-auto"
@@ -59,4 +63,8 @@
         android:title="@string/action_delete"
         android:showAsAction="never"/>
 
+    <item
+        android:id="@+id/action_schedule_send"
+        android:title="@string/expressive_schedule_send"
+        appcompat:showAsAction="never" />
 </menu>

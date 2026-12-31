@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/expressive_photo_bar_background">
+
+  <TextView
+      android:id="@+id/photo_share"
+      android:layout_width="wrap_content"
+      android:layout_height="52dp"
+      android:clickable="true"
+      android:focusable="true"
+      android:foreground="?android:attr/selectableItemBackground"
+      android:gravity="center"
+      android:paddingStart="28dp"
+      android:paddingEnd="28dp"
+      android:text="@string/action_share"
+      android:textColor="#FFFFFFFF"
+      android:textStyle="bold"/>
+
+  <TextView
+      android:id="@+id/photo_save"
+      android:layout_width="wrap_content"
+      android:layout_height="52dp"
+      android:clickable="true"
+      android:focusable="true"
+      android:foreground="?android:attr/selectableItemBackground"
+      android:gravity="center"
+      android:paddingStart="28dp"
+      android:paddingEnd="28dp"
+      android:text="@string/save"
+      android:textColor="#FFFFFFFF"
+      android:textStyle="bold"/>
+</LinearLayout>
