@@ -14,9 +14,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.datamodel;
 
+import com.android.messaging.receiver.NotificationReceiver;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -738,6 +743,7 @@ public class BugleNotifications {
 
             addDownloadMmsAction(notifBuilder, wearableExtender, notificationState);
             addWearableVoiceReplyAction(notifBuilder, wearableExtender, notificationState);
+            addMarkReadAction(notifBuilder, notificationState);
         }
 
         // Apply the wearable options and build & post the notification
@@ -805,6 +811,21 @@ public class BugleNotifications {
         remoteInputBuilder.setChoices(choices);
         wearActionBuilder.addRemoteInput(remoteInputBuilder.build());
         wearableExtender.addAction(wearActionBuilder.build());
+    }
+
+    private static void addMarkReadAction(final NotificationCompat.Builder notifBuilder,
+            final NotificationState notificationState) {
+        final Context context = Factory.get().getApplicationContext();
+        final String conversationId = notificationState.mConversationIds.first();
+        final Intent intent = new Intent(context, NotificationReceiver.class)
+                .setAction(NotificationReceiver.ACTION_MARK_READ)
+                .setIdentifier(conversationId)
+                .putExtra(UIIntents.UI_INTENT_EXTRA_CONVERSATION_ID, conversationId);
+        notifBuilder.addAction(new NotificationCompat.Action.Builder(R.drawable.ic_wear_reply,
+                context.getString(R.string.expressive_mark_read),
+                PendingIntent.getBroadcast(context, 0, intent,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
+                .build());
     }
 
     private static void addDownloadMmsAction(final NotificationCompat.Builder notifBuilder,

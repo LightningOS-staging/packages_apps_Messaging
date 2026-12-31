@@ -14,12 +14,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.messaging.receiver;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
+import com.android.messaging.datamodel.action.MarkAsReadAction;
 import com.android.messaging.datamodel.BugleNotifications;
 import com.android.messaging.datamodel.action.MarkAsSeenAction;
 import com.android.messaging.ui.UIIntents;
@@ -33,10 +38,15 @@ public class NotificationReceiver extends BroadcastReceiver {
     // Logging
     public static final String TAG = LogUtil.BUGLE_TAG;
 
+    public static final String ACTION_MARK_READ = "com.android.messaging.mark_read";
+
     @Override
     public void onReceive(final Context context, final Intent intent) {
         LogUtil.v(TAG, "NotificationReceiver.onReceive: intent " + intent);
-        if (intent.getAction().equals(UIIntents.ACTION_RESET_NOTIFICATIONS)) {
+        if (ACTION_MARK_READ.equals(intent.getAction())) {
+            MarkAsReadAction.markAsRead(
+                    intent.getStringExtra(UIIntents.UI_INTENT_EXTRA_CONVERSATION_ID));
+        } else if (intent.getAction().equals(UIIntents.ACTION_RESET_NOTIFICATIONS)) {
             final String conversationIdSetString =
                     intent.getStringExtra(UIIntents.UI_INTENT_EXTRA_CONVERSATION_ID_SET);
             final int notificationTargets = intent.getIntExtra(
