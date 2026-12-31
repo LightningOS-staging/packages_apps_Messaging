@@ -29,11 +29,6 @@
   <color name="expressive_hang_up">#FFDE3730</color>
   <color name="expressive_on_hang_up">#FFFFFFFF</color>
 
-  <color name="expressive_glass">#6BFFFFFF</color>
-  <color name="expressive_glass_strong">#9EFFFFFF</color>
-  <color name="expressive_glass_pressed">#B3FFFFFF</color>
-  <color name="expressive_glass_stroke">#A6FFFFFF</color>
-  <color name="expressive_glass_stroke_strong">#CCFFFFFF</color>
 
   <color name="expressive_blob_primary">@android:color/system_accent1_200</color>
   <color name="expressive_blob_secondary">@android:color/system_accent2_200</color>
@@ -58,6 +53,15 @@
   <color name="expressive_stats_outgoing">@android:color/system_accent3_400</color>
   <color name="expressive_stats_blocked">@android:color/system_neutral2_400</color>
   <color name="expressive_stats_track">#1F000000</color>
-  <color name="expressive_frosted">#E6F7F8FC</color>
-  <color name="expressive_frosted_popup">#FAF5F6FA</color>
+  <color name="expressive_solid_card">@android:color/system_neutral1_0</color>
+  <color name="expressive_solid_popup">@android:color/system_neutral1_0</color>
+  <color name="expressive_frost_card">#8CFFFFFF</color>
+  <color name="expressive_frost_strong">#B8FFFFFF</color>
+  <color name="expressive_frost_stroke">#73FFFFFF</color>
+  <color name="expressive_frost_popup">#EBF4F1FF</color>
+  <color name="expressive_liquid_card">#47FFFFFF</color>
+  <color name="expressive_liquid_strong">#7AFFFFFF</color>
+  <color name="expressive_liquid_stroke">#D9FFFFFF</color>
+  <color name="expressive_liquid_popup">#E0F6F2FF</color>
+  <color name="expressive_liquid_sheen">#5CFFFFFF</color>
 </resources>

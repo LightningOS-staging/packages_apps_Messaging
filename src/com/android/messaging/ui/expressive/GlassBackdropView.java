@@ -50,6 +50,7 @@ public class GlassBackdropView extends View {
       R.drawable.expressive_shape_clover,
       R.drawable.expressive_shape_sunny
     };
+    int material = ExpressiveMaterial.get(context);
     for (int i = 0; i < blobs.length; i++) {
       Drawable blob = context.getDrawable(shapes[i]).mutate();
       blob.setTint(context.getColor(colors[i]));
@@ -58,7 +59,13 @@ public class GlassBackdropView extends View {
     driftPx = getResources().getDisplayMetrics().density * 24;
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       float blur = getResources().getDimension(R.dimen.expressive_backdrop_blur_radius);
+      if (material == ExpressiveMaterial.LIQUID) {
+        blur /= 4;
+      }
       setRenderEffect(RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.DECAL));
+    }
+    if (material == ExpressiveMaterial.SOLID) {
+      setVisibility(GONE);
     }
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     setForceDarkAllowed(false);

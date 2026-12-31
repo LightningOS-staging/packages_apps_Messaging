@@ -14,6 +14,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging;
 
@@ -35,6 +39,7 @@ import com.android.messaging.receiver.SmsReceiver;
 import com.android.messaging.sms.BugleApnSettingsLoader;
 import com.android.messaging.sms.BugleUserAgentInfoLoader;
 import com.android.messaging.sms.MmsConfig;
+import com.android.messaging.ui.expressive.ExpressiveMaterial;
 import com.android.messaging.ui.ConversationDrawables;
 import com.android.messaging.util.BuglePrefsKeys;
 import com.android.messaging.util.LogUtil;
@@ -55,6 +60,7 @@ public class BugleApplication extends Application implements UncaughtExceptionHa
     public void onCreate() {
         Trace.beginSection("app.onCreate");
         super.onCreate();
+        registerActivityLifecycleCallbacks(new ExpressiveMaterial());
 
         FactoryImpl.register(getApplicationContext(), this);
 

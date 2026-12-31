@@ -15,6 +15,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
     <!--
         Base application theme
@@ -463,7 +467,7 @@
     </style>
 
     <style name="WidgetTitle" parent="@android:style/TextAppearance.Holo.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/action_bar_title_text_color</item>
+        <item name="android:textColor">@color/expressive_on_surface</item>
         <item name="android:singleLine">true</item>
         <item name="android:layout_marginEnd">8dp</item>
     </style>

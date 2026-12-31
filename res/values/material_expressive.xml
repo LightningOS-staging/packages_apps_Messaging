@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+  <attr name="expressiveGlass" format="color"/>
+  <attr name="expressiveGlassStrong" format="color"/>
+  <attr name="expressiveGlassStroke" format="color"/>
+  <attr name="expressiveFrosted" format="color"/>
+  <attr name="expressiveSheen" format="color"/>
+  <attr name="expressiveStrokeWidth" format="dimension"/>
+  <style name="ExpressiveMaterialSolid">
+    <item name="expressiveSheen">@android:color/transparent</item>
+    <item name="expressiveGlass">@color/expressive_solid_card</item>
+    <item name="expressiveGlassStrong">@color/expressive_solid_card</item>
+    <item name="expressiveGlassStroke">@android:color/transparent</item>
+    <item name="expressiveFrosted">@color/expressive_solid_popup</item>
+    <item name="expressiveStrokeWidth">1dp</item>
+  </style>
+  <style name="ExpressiveMaterialFrosted">
+    <item name="expressiveSheen">@android:color/transparent</item>
+    <item name="expressiveGlass">@color/expressive_frost_card</item>
+    <item name="expressiveGlassStrong">@color/expressive_frost_strong</item>
+    <item name="expressiveGlassStroke">@color/expressive_frost_stroke</item>
+    <item name="expressiveFrosted">@color/expressive_frost_popup</item>
+    <item name="expressiveStrokeWidth">1dp</item>
+  </style>
+  <style name="ExpressiveMaterialLiquid">
+    <item name="expressiveSheen">@color/expressive_liquid_sheen</item>
+    <item name="expressiveGlass">@color/expressive_liquid_card</item>
+    <item name="expressiveGlassStrong">@color/expressive_liquid_strong</item>
+    <item name="expressiveGlassStroke">@color/expressive_liquid_stroke</item>
+    <item name="expressiveFrosted">@color/expressive_liquid_popup</item>
+    <item name="expressiveStrokeWidth">1.5dp</item>
+  </style>
+</resources>
