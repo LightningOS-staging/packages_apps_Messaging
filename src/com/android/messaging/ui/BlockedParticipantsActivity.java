@@ -14,6 +14,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui;
 
@@ -23,6 +27,7 @@ import android.view.MenuItem;
 import androidx.annotation.NonNull;
 
 import com.android.messaging.R;
+import com.android.messaging.ui.expressive.ExpressiveDock;
 
 /**
  * Show a list of currently blocked participants.
@@ -33,6 +38,10 @@ public class BlockedParticipantsActivity extends BugleActionBarActivity {
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.blocked_participants_activity);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
+        ExpressiveDock.bind(this, findViewById(R.id.expressive_dock), ExpressiveDock.BLOCKED);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     }

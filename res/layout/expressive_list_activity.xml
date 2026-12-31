@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/expressive_background"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp">
+
+  <EditText
+      android:id="@+id/expressive_query"
+      android:layout_width="match_parent"
+      android:layout_height="60dp"
+      android:layout_marginBottom="8dp"
+      android:autofillHints=""
+      android:background="@drawable/expressive_glass_pill_strong"
+      android:hint="@string/expressive_search_messages"
+      android:imeOptions="actionSearch"
+      android:inputType="text"
+      android:paddingStart="24dp"
+      android:paddingEnd="24dp"
+      android:textColor="@color/expressive_on_surface"
+      android:textColorHint="@color/expressive_on_surface_variant"/>
+
+  <LinearLayout
+      android:id="@+id/expressive_chips"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:paddingBottom="8dp"
+      android:visibility="gone">
+
+      <TextView
+          android:id="@+id/expressive_chip_all"
+          android:layout_width="wrap_content"
+          android:layout_height="40dp"
+          android:layout_marginEnd="6dp"
+          android:background="@drawable/expressive_attach_chip"
+          android:gravity="center"
+          android:paddingStart="18dp"
+          android:paddingEnd="18dp"
+          android:text="@string/expressive_all"
+          android:textColor="@color/expressive_on_surface"
+          android:textStyle="bold"/>
+
+      <TextView
+          android:id="@+id/expressive_chip_pictures"
+          android:layout_width="wrap_content"
+          android:layout_height="40dp"
+          android:layout_marginEnd="6dp"
+          android:background="@drawable/expressive_attach_chip"
+          android:gravity="center"
+          android:paddingStart="18dp"
+          android:paddingEnd="18dp"
+          android:text="@string/expressive_pictures"
+          android:textColor="@color/expressive_on_surface"
+          android:textStyle="bold"/>
+
+      <TextView
+          android:id="@+id/expressive_chip_links"
+          android:layout_width="wrap_content"
+          android:layout_height="40dp"
+          android:layout_marginEnd="6dp"
+          android:background="@drawable/expressive_attach_chip"
+          android:gravity="center"
+          android:paddingStart="18dp"
+          android:paddingEnd="18dp"
+          android:text="@string/expressive_links"
+          android:textColor="@color/expressive_on_surface"
+          android:textStyle="bold"/>
+  </LinearLayout>
+
+  <ListView
+      android:id="@+id/expressive_results"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:divider="@android:color/transparent"
+      android:dividerHeight="3dp"/>
+
+  <TextView
+      android:id="@+id/expressive_empty"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center"
+      android:padding="24dp"
+      android:textColor="@color/expressive_on_surface_variant"/>
+</LinearLayout>

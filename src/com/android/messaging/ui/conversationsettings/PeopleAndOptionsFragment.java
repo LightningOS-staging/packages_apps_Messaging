@@ -14,8 +14,23 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.messaging.ui.conversationsettings;
 
+import com.android.messaging.util.UiUtils;
+import com.android.messaging.util.PhoneUtils;
+import com.android.messaging.util.ContactUtil;
+import com.android.messaging.util.AvatarUriUtil;
+import com.android.messaging.ui.UIIntents;
+import com.android.messaging.ui.ContactIconView;
+import com.android.messaging.sms.MmsSmsUtils;
+import com.android.messaging.datamodel.action.UpdateConversationArchiveStatusAction;
+import com.android.messaging.datamodel.action.DeleteConversationAction;
+import android.widget.LinearLayout;
+import android.graphics.Point;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.NotificationManager;
@@ -69,6 +84,9 @@ public class PeopleAndOptionsFragment extends Fragment
     private final Binding<PeopleAndOptionsData> mBinding =
             BindingBase.createBinding(this);
 
+    private View mHeader;
+    private String mConversationId;
+
     @Override
     public void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -80,6 +98,13 @@ public class PeopleAndOptionsFragment extends Fragment
             final Bundle savedInstanceState) {
         final View view = inflater.inflate(R.layout.people_and_options_fragment, container, false);
         mListView = view.findViewById(android.R.id.list);
+        mHeader = inflater.inflate(R.layout.expressive_people_header, mListView, false);
+        mListView.addHeaderView(mHeader, null, false);
+        mHeader.findViewById(R.id.people_archive).setOnClickListener(v -> {
+            UpdateConversationArchiveStatusAction.archiveConversation(mConversationId);
+            finishConversation();
+        });
+        mHeader.findViewById(R.id.people_delete).setOnClickListener(v -> confirmDelete());
         mPeopleListAdapter = new PeopleListAdapter(getActivity());
         mOptionsListAdapter = new OptionsListAdapter();
         final CompositeAdapter compositeAdapter = new CompositeAdapter(getActivity());
@@ -100,6 +125,7 @@ public class PeopleAndOptionsFragment extends Fragment
     public void setConversationId(final String conversationId) {
         Assert.isTrue(getView() == null);
         Assert.notNull(conversationId);
+        mConversationId = conversationId;
         mBinding.bind(DataModel.get().createPeopleAndOptionsData(conversationId, getActivity(),
                 this));
     }
@@ -117,9 +143,72 @@ public class PeopleAndOptionsFragment extends Fragment
         mBinding.ensureBound(data);
         mPeopleListAdapter.updateParticipants(participants);
         mOtherParticipants = participants;
+        bindHeader(participants);
         final ParticipantData otherParticipant = participants.size() == 1 ?
                 participants.get(0) : null;
         mOptionsListAdapter.setOtherParticipant(otherParticipant);
+    }
+
+    private void bindHeader(final List<ParticipantData> participants) {
+        if (mHeader == null) {
+            return;
+        }
+        final ViewGroup avatars = mHeader.findViewById(R.id.people_avatars);
+        avatars.removeAllViews();
+        final List<String> names = new ArrayList<>();
+        final float density = getResources().getDisplayMetrics().density;
+        final int size = Math.round((participants.size() == 1 ? 120 : 84) * density);
+        for (final ParticipantData participant : participants) {
+            names.add(participant.getDisplayName(true));
+            if (avatars.getChildCount() < 4) {
+                final ContactIconView avatar = new ContactIconView(getActivity(), null);
+                final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+                if (avatars.getChildCount() > 0) {
+                    params.setMarginStart(-size / 4);
+                }
+                avatars.addView(avatar, params);
+                avatar.setImageResourceUri(AvatarUriUtil.createAvatarUri(participant),
+                        participant.getContactId(), participant.getLookupKey(),
+                        participant.getNormalizedDestination());
+            }
+        }
+        ((TextView) mHeader.findViewById(R.id.people_name))
+                .setText(String.join(", ", names));
+        final ParticipantData other = participants.size() == 1 ? participants.get(0) : null;
+        final View call = mHeader.findViewById(R.id.people_call);
+        final View contact = mHeader.findViewById(R.id.people_contact);
+        call.setVisibility(other != null && MmsSmsUtils.isPhoneNumber(other.getSendDestination())
+                ? View.VISIBLE : View.GONE);
+        contact.setVisibility(other != null ? View.VISIBLE : View.GONE);
+        if (other != null) {
+            call.setOnClickListener(v -> UIIntents.get().launchPhoneCallActivity(
+                    getActivity(), other.getSendDestination(), new Point()));
+            contact.setOnClickListener(v -> ContactUtil.showOrAddContact(v,
+                    other.getContactId(), other.getLookupKey(),
+                    AvatarUriUtil.createAvatarUri(other), other.getNormalizedDestination()));
+        }
+    }
+
+    private void confirmDelete() {
+        if (!PhoneUtils.getDefault().isDefaultSmsApp()) {
+            UiUtils.showToast(R.string.expressive_needs_default_app);
+            return;
+        }
+        new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme)
+                .setMessage(R.string.expressive_delete_chat)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    DeleteConversationAction.deleteConversation(
+                            mConversationId, System.currentTimeMillis());
+                    finishConversation();
+                })
+                .show();
+    }
+
+    private void finishConversation() {
+        final Activity activity = getActivity();
+        activity.setResult(ConversationActivity.FINISH_RESULT_CODE);
+        activity.finish();
     }
 
     @Override
