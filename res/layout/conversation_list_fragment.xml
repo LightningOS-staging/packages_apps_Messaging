@@ -15,6 +15,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -47,6 +51,21 @@
             android:textSize="46sp"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/conversation_list_search"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/expressive_glass_pill_strong"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:text="@string/expressive_search_messages"
+            android:textColor="@color/expressive_on_surface_variant"
+            android:textSize="16sp" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@android:id/list"
             android:layout_width="match_parent"
@@ -63,6 +82,8 @@
         android:id="@+id/no_conversations_view"
         android:visibility="gone"
         android:layout_marginBottom="@dimen/conversation_list_empty_text_bottom_margin" />
+
+    <include layout="@layout/expressive_dock" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay"

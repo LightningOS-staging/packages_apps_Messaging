@@ -15,6 +15,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -76,7 +80,7 @@
                     android:textAppearance="?android:attr/textAppearanceMediumInverse"
                     android:singleLine="true"
                     android:textSize="18sp"
-                    android:textColor="@color/widget_text_color"
+                    android:textColor="@color/expressive_on_surface"
                     android:ellipsize="marquee"  />
 
                 <TextView android:id="@+id/date"
@@ -87,7 +91,7 @@
                     android:layout_width="wrap_content"
                     android:textAppearance="?android:attr/textAppearanceSmallInverse"
                     android:singleLine="true"
-                    android:textColor="@color/widget_text_color" />
+                    android:textColor="@color/expressive_on_surface" />
             </LinearLayout>
         </RelativeLayout>
 
@@ -99,7 +103,7 @@
             android:textSize="13sp"
             android:layout_marginBottom="5dip"
             android:layout_alignParentBottom="true"
-            android:textColor="@color/widget_text_color"
+            android:textColor="@color/expressive_on_surface"
             android:ellipsize="end" />
 
         <LinearLayout android:id="@+id/errorBlock"
@@ -115,7 +119,7 @@
                 android:textAppearance="?android:attr/textAppearanceSmallInverse"
                 android:maxLines="1"
                 android:textSize="13sp"
-                android:textColor="@color/widget_text_color"
+                android:textColor="@color/expressive_on_surface"
                 android:ellipsize="end" />
 
             <TextView android:id="@+id/errorText"

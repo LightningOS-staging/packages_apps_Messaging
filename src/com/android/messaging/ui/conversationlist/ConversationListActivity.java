@@ -14,9 +14,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.conversationlist;
 
+import android.content.Intent;
+import com.android.messaging.scheduled.ScheduledActivity;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.Menu;
@@ -89,6 +95,9 @@ public class ConversationListActivity extends AbstractConversationListActivity {
         int itemId = menuItem.getItemId();
         if (itemId == R.id.action_start_new_conversation) {
             onActionBarStartNewConversation();
+            return true;
+        } else if (itemId == R.id.action_show_scheduled) {
+            startActivity(new Intent(this, ScheduledActivity.class));
             return true;
         } else if (itemId == R.id.action_settings) {
             onActionBarSettings();

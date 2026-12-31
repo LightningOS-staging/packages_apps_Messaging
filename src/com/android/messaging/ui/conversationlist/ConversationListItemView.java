@@ -14,6 +14,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.messaging.ui.conversationlist;
 
 import android.content.Context;
@@ -520,7 +524,9 @@ public class ConversationListItemView extends FrameLayout implements OnClickList
 
     public void setGlassPlacement(final boolean first, final boolean last) {
         final int background;
-        if (first && last) {
+        if (first && !mData.getIsRead()) {
+            background = R.drawable.expressive_hero_row;
+        } else if (first && last) {
             background = R.drawable.expressive_glass_row_single;
         } else if (first) {
             background = R.drawable.expressive_glass_row_top;

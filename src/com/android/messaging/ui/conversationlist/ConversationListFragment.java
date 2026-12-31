@@ -14,8 +14,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.messaging.ui.conversationlist;
 
+import android.content.Intent;
+import com.android.messaging.search.SearchActivity;
+import com.android.messaging.ui.expressive.ExpressiveDock;
 import android.app.Activity;
 import android.content.Context;
 import android.database.Cursor;
@@ -178,6 +185,17 @@ public class ConversationListFragment extends Fragment implements ConversationLi
         } else {
             titleView.setText(mArchiveMode ? R.string.archived_activity_title : R.string.app_name);
         }
+        final View searchPill = rootView.findViewById(R.id.conversation_list_search);
+        searchPill.setVisibility(mArchiveMode || mForwardMessageMode ? View.GONE : View.VISIBLE);
+        searchPill.setOnClickListener(view ->
+                startActivity(new Intent(getActivity(), SearchActivity.class)));
+        final View dock = rootView.findViewById(R.id.expressive_dock);
+        if (mForwardMessageMode) {
+            dock.setVisibility(View.GONE);
+        } else {
+            ExpressiveDock.bind(getActivity(), dock,
+                    mArchiveMode ? ExpressiveDock.ARCHIVED : ExpressiveDock.CHATS);
+        }
         mEmptyListMessageView = rootView.findViewById(R.id.no_conversations_view);
         mEmptyListMessageView.setImageHint(R.drawable.ic_oobe_conv_list);
         // The default behavior for default layout param generation by LinearLayoutManager is to
@@ -227,6 +245,12 @@ public class ConversationListFragment extends Fragment implements ConversationLi
         }
 
         mStartNewConversationButton = rootView.findViewById(R.id.start_new_conversation_button);
+        mStartNewConversationButton.shrink();
+        if (!mForwardMessageMode) {
+            mRecyclerView.setPadding(mRecyclerView.getPaddingLeft(), mRecyclerView.getPaddingTop(),
+                    mRecyclerView.getPaddingRight(),
+                    Math.round(88 * getResources().getDisplayMetrics().density));
+        }
         if (mArchiveMode || mForwardMessageMode) {
             mStartNewConversationButton.setVisibility(View.GONE);
         } else {
