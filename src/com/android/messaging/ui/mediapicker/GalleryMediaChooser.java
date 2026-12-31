@@ -14,6 +14,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.mediapicker;
 
@@ -44,6 +48,11 @@ class GalleryMediaChooser extends MediaChooser {
         return (MediaPicker.MEDIA_TYPE_IMAGE
                 | MediaPicker.MEDIA_TYPE_VIDEO
                 | MediaPicker.MEDIA_TYPE_AUDIO);
+    }
+
+    @Override
+    int getLabelResource() {
+        return R.string.expressive_attach_gallery;
     }
 
     @Override

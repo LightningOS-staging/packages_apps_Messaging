@@ -14,6 +14,10 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -28,6 +32,14 @@
         android:minHeight="?attr/actionBarSize"
         android:background="@color/action_bar_background_color"
         app:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="@string/expressive_to"
+            android:textColor="@color/expressive_on_surface"
+            android:textStyle="bold" />
 
         <com.android.messaging.ui.MaxHeightScrollView
             android:layout_width="match_parent"
@@ -66,6 +78,40 @@
         </com.android.messaging.ui.MaxHeightScrollView>
 
     </androidx.appcompat.widget.Toolbar>
+
+    <LinearLayout
+        android:id="@+id/picker_extras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/contact_picker_background"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/picker_frequents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="8dp" />
+
+        <TextView
+            android:id="@+id/picker_new_group"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/expressive_card"
+            android:drawablePadding="16dp"
+            android:drawableStart="@drawable/ic_people_add_light"
+            android:drawableTint="@color/expressive_on_surface"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="@string/expressive_new_group"
+            android:textColor="@color/expressive_on_surface"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"

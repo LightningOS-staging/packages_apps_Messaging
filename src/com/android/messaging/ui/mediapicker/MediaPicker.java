@@ -14,9 +14,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.mediapicker;
 
+import android.widget.TextView;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
@@ -26,7 +31,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -211,10 +215,11 @@ public class MediaPicker extends Fragment implements DraftMessageSubscriptionDat
                 false);
         mMediaPickerPanel.setMediaPicker(this);
         mTabStrip = mMediaPickerPanel.findViewById(R.id.mediapicker_tabstrip);
-        mTabStrip.setBackgroundColor(mThemeColor);
+        mTabStrip.setBackgroundColor(
+                getResources().getColor(R.color.expressive_background, null));
         for (final MediaChooser chooser : mChoosers) {
             chooser.onCreateTabButton(inflater, mTabStrip);
-            final ImageButton tabButton = chooser.getTabButton();
+            final TextView tabButton = chooser.getTabButton();
             if (tabButton != null) {
                 tabButton.setVisibility(View.GONE); // we make them visible in onViewCreated
                 mTabStrip.addView(tabButton);
@@ -264,7 +269,7 @@ public class MediaPicker extends Fragment implements DraftMessageSubscriptionDat
         for (final MediaChooser chooser : mChoosers) {
             final boolean enabled = (chooser.getSupportedMediaTypes() & mSupportedMediaTypes) !=
                     MEDIA_TYPE_NONE;
-            final ImageButton tabButton = chooser.getTabButton();
+            final TextView tabButton = chooser.getTabButton();
             if (tabButton != null) {
                 tabButton.setVisibility(enabled ? View.VISIBLE : View.GONE);
             }
@@ -292,7 +297,8 @@ public class MediaPicker extends Fragment implements DraftMessageSubscriptionDat
     public void setConversationThemeColor(final int themeColor) {
         mThemeColor = themeColor;
         if (mTabStrip != null) {
-            mTabStrip.setBackgroundColor(mThemeColor);
+            mTabStrip.setBackgroundColor(
+                getResources().getColor(R.color.expressive_background, null));
         }
 
         for (final MediaChooser chooser : mEnabledChoosers) {
@@ -411,7 +417,7 @@ public class MediaPicker extends Fragment implements DraftMessageSubscriptionDat
             } else if (mSelectedChooser == chooser) {
                 selectNextChooser = true;
             }
-            final ImageButton tabButton = chooser.getTabButton();
+            final TextView tabButton = chooser.getTabButton();
             if (tabButton != null) {
                 tabButton.setVisibility(enabled ? View.VISIBLE : View.GONE);
             }

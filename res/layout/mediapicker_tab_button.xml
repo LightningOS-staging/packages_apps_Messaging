@@ -14,11 +14,25 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
-<!-- android:contentDescription is set in code -->
-<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="48dp"
-    android:layout_height="48dp"
-    android:background="@drawable/mediapicker_tab_button_background"
-    android:contentDescription="@null">
-</ImageButton>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="40dp"
+    android:layout_weight="1"
+    android:layout_marginStart="3dp"
+    android:layout_marginEnd="3dp"
+    android:background="@drawable/expressive_attach_chip"
+    android:drawablePadding="4dp"
+    android:drawableTint="@color/expressive_on_surface"
+    android:ellipsize="end"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:textColor="@color/expressive_on_surface"
+    android:textSize="12sp"
+    android:textStyle="bold" />

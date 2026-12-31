@@ -14,9 +14,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.messaging.ui.contact;
 
+import java.util.HashSet;
+import com.android.messaging.util.AvatarUriUtil;
+import com.android.messaging.ui.ContactIconView;
+import com.android.ex.chips.RecipientEntry;
+import android.widget.TextView;
 import android.app.Activity;
 import android.database.Cursor;
 import android.graphics.Rect;
@@ -112,6 +121,10 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
     private AllContactsListViewHolder mAllContactsListViewHolder;
     private FrequentContactsListViewHolder mFrequentContactsListViewHolder;
     private View mRootView;
+    private View mPickerExtras;
+    private ViewGroup mFrequentsRow;
+    private boolean mGroupDraft;
+    private static final String KEY_GROUP_DRAFT = "group_draft";
     private View mPendingExplodeView;
     private View mComposeDivider;
     private Toolbar mToolbar;
@@ -190,6 +203,14 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
         mToolbar.setOnMenuItemClickListener(this);
 
         mComposeDivider = view.findViewById(R.id.compose_contact_divider);
+        mPickerExtras = view.findViewById(R.id.picker_extras);
+        mFrequentsRow = view.findViewById(R.id.picker_frequents);
+        view.findViewById(R.id.picker_new_group).setOnClickListener(v -> {
+            mGroupDraft = true;
+            updateGroupViews();
+            mRecipientTextView.requestFocus();
+        });
+        mGroupDraft = savedInstanceState != null && savedInstanceState.getBoolean(KEY_GROUP_DRAFT);
         mRootView = view;
         return view;
     }
@@ -200,6 +221,54 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
         Assert.isTrue(mContactPickingMode != MODE_UNDEFINED);
         updateVisualsForContactPickingMode(false /* animate */);
         mHost.invalidateActionBar();
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull final Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(KEY_GROUP_DRAFT, mGroupDraft);
+    }
+
+    private void updateGroupViews() {
+        if (mRootView == null) {
+            return;
+        }
+        final boolean initial = mContactPickingMode == MODE_PICK_INITIAL_CONTACT;
+        mPickerExtras.setVisibility(initial && !mGroupDraft ? View.VISIBLE : View.GONE);
+        if (initial) {
+            mToolbar.getMenu().findItem(R.id.action_confirm_participants)
+                    .setVisible(mGroupDraft && !mRecipientTextView.getSelectedDestinations()
+                            .isEmpty());
+        }
+    }
+
+    private void bindFrequents(final Cursor cursor) {
+        if (mFrequentsRow == null || cursor == null) {
+            return;
+        }
+        mFrequentsRow.removeAllViews();
+        final Set<Long> shown = new HashSet<>();
+        final int position = cursor.getPosition();
+        cursor.moveToPosition(-1);
+        while (cursor.moveToNext() && shown.size() < 4) {
+            if (!shown.add(cursor.getLong(ContactUtil.INDEX_CONTACT_ID))) {
+                continue;
+            }
+            final RecipientEntry entry = ContactUtil.createRecipientEntryForPhoneQuery(cursor, true);
+            final View item = getLayoutInflater()
+                    .inflate(R.layout.expressive_frequent, mFrequentsRow, false);
+            final ContactIconView avatar = item.findViewById(R.id.frequent_avatar);
+            avatar.setImageResourceUri(AvatarUriUtil.createAvatarUri(
+                    ParticipantData.getFromRecipientEntry(entry)));
+            avatar.setImageClickHandlerDisabled(true);
+            ((TextView) item.findViewById(R.id.frequent_name)).setText(entry.getDisplayName());
+            item.setOnClickListener(v -> {
+                mPendingExplodeView = v;
+                mRecipientTextView.appendRecipientEntry(entry);
+            });
+            mFrequentsRow.addView(item);
+        }
+        cursor.moveToPosition(position);
     }
 
     @Override
@@ -255,6 +324,7 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
     public void onFrequentContactsCursorUpdated(final Cursor data) {
         mBinding.ensureBound();
         mFrequentContactsListViewHolder.onContactsCursorUpdated(data);
+        bindFrequents(data);
         if (data != null && data.getCount() == 0) {
             // Show the all contacts list when there's no frequents.
             mCustomHeaderViewPager.setCurrentItem(1);
@@ -269,7 +339,7 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
                 mPendingExplodeView = view;
             }
             mRecipientTextView.appendRecipientEntry(item.getRecipientEntry());
-        } else if (mContactPickingMode != MODE_PICK_INITIAL_CONTACT) {
+        } else if (mContactPickingMode != MODE_PICK_INITIAL_CONTACT || mGroupDraft) {
             mRecipientTextView.removeRecipientEntry(item.getRecipientEntry());
         }
     }
@@ -394,6 +464,7 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
                     break;
             }
             updateTextInputButtonsVisibility();
+            updateGroupViews();
         }
     }
 
@@ -435,7 +506,9 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
         Assert.isTrue(oldCount != newCount);
         if (mContactPickingMode == MODE_PICK_INITIAL_CONTACT) {
             // Initial picking mode. Start a conversation once a recipient has been picked.
-            maybeGetOrCreateConversation();
+            if (!mGroupDraft) {
+                maybeGetOrCreateConversation();
+            }
         } else if (mContactPickingMode == MODE_CHIPS_ONLY) {
             // oldCount == 0 means we are restoring from savedInstanceState to add the existing
             // chips, don't switch to "add more participants" mode in this case.
@@ -450,6 +523,7 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
         // Refresh our local copy of the selected chips set to keep it up-to-date.
         mSelectedPhoneNumbers =  mRecipientTextView.getSelectedDestinations();
         invalidateContactLists();
+        updateGroupViews();
     }
 
     /**
